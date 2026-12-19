@@ -1,9 +1,14 @@
 package br.com.eduardoamaral.desafiointelbras.ui.dashboard
 
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.error_network
 import br.com.eduardoamaral.desafiointelbras.domain.model.AppError
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
 import br.com.eduardoamaral.desafiointelbras.domain.model.SyncEvent
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_create_rejected_conflict
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_delete_rejected
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_device_removed
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_device_removed_offline
 import br.com.eduardoamaral.desafiointelbras.testutil.FakeDeviceRepository
 import br.com.eduardoamaral.desafiointelbras.testutil.FakeNetworkMonitor
 import br.com.eduardoamaral.desafiointelbras.testutil.MainDispatcherRule
@@ -23,7 +28,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModelTest {
@@ -99,7 +104,7 @@ class DashboardViewModelTest {
 
         val viewModel = createViewModel()
 
-        assertEquals(UserMessage(CoreUiR.string.error_network, isError = true), messages.single())
+        assertEquals(UserMessage(CoreRes.string.error_network, isError = true), messages.single())
         assertEquals(2, viewModel.uiState.value.devices.size)
         assertEquals(DashboardContent.Devices, viewModel.uiState.value.content)
     }
@@ -156,7 +161,7 @@ class DashboardViewModelTest {
         viewModel.onDeleteDevice(camera.id)
 
         assertEquals(listOf(alarm), viewModel.uiState.value.devices)
-        assertEquals(UserMessage(R.string.msg_device_removed), messages.single())
+        assertEquals(UserMessage(Res.string.msg_device_removed), messages.single())
     }
 
     private fun TestScope.collectMessages(): List<UserMessage> {
@@ -176,7 +181,7 @@ class DashboardViewModelTest {
         viewModel.onDeleteDevice(camera.id)
 
         assertEquals(listOf(alarm), viewModel.uiState.value.devices)
-        assertEquals(UserMessage(R.string.msg_device_removed_offline), messages.single())
+        assertEquals(UserMessage(Res.string.msg_device_removed_offline), messages.single())
     }
 
     @Test
@@ -210,7 +215,7 @@ class DashboardViewModelTest {
         repository.syncEventsFlow.emit(SyncEvent.DeleteRejected("Câmera garagem"))
 
         assertEquals(
-            UserMessage(R.string.msg_delete_rejected, isError = true, formatArgs = listOf("Câmera garagem")),
+            UserMessage(Res.string.msg_delete_rejected, isError = true, formatArgs = listOf("Câmera garagem")),
             messages.single(),
         )
     }
@@ -235,7 +240,7 @@ class DashboardViewModelTest {
         repository.syncEventsFlow.emit(SyncEvent.CreateRejected("Câmera nova", AppError.Conflict))
 
         assertEquals(
-            UserMessage(R.string.msg_create_rejected_conflict, isError = true, formatArgs = listOf("Câmera nova")),
+            UserMessage(Res.string.msg_create_rejected_conflict, isError = true, formatArgs = listOf("Câmera nova")),
             messages.single(),
         )
     }

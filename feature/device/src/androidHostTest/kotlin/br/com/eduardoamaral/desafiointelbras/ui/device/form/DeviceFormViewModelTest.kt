@@ -6,7 +6,8 @@ import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceInput
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
 import br.com.eduardoamaral.desafiointelbras.domain.model.ValidationError
-import br.com.eduardoamaral.desafiointelbras.feature.device.R
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.msg_saved_offline
 import br.com.eduardoamaral.desafiointelbras.testutil.FakeDeviceRepository
 import br.com.eduardoamaral.desafiointelbras.testutil.MainDispatcherRule
 import br.com.eduardoamaral.desafiointelbras.testutil.alarmDevice
@@ -205,7 +206,7 @@ class DeviceFormViewModelTest {
 
         viewModel.onSave()
 
-        assertEquals(UserMessage(R.string.msg_saved_offline), messages.single())
+        assertEquals(UserMessage(Res.string.msg_saved_offline), messages.single())
         assertTrue(viewModel.uiState.value.shouldClose)
     }
 }

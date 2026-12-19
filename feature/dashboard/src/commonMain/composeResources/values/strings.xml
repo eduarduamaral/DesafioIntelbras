@@ -2,8 +2,8 @@
     <!-- Dashboard -->
     <string name="dashboard_title">Meus dispositivos</string>
     <plurals name="devices_count">
-        <item quantity="one">%d dispositivo</item>
-        <item quantity="other">%d dispositivos</item>
+        <item quantity="one">%1$d dispositivo</item>
+        <item quantity="other">%1$d dispositivos</item>
     </plurals>
     <string name="search_placeholder">Pesquisar</string>
     <string name="search_clear">Limpar busca</string>
@@ -37,12 +37,12 @@
     <!-- Sincronização -->
     <string name="sync_offline">Sem conexão. Mostrando os últimos dados salvos.</string>
     <plurals name="sync_offline_pending">
-        <item quantity="one">Sem conexão. %d alteração aguardando envio.</item>
-        <item quantity="other">Sem conexão. %d alterações aguardando envio.</item>
+        <item quantity="one">Sem conexão. %1$d alteração aguardando envio.</item>
+        <item quantity="other">Sem conexão. %1$d alterações aguardando envio.</item>
     </plurals>
     <plurals name="sync_pending">
-        <item quantity="one">Enviando %d alteração…</item>
-        <item quantity="other">Enviando %d alterações…</item>
+        <item quantity="one">Enviando %1$d alteração…</item>
+        <item quantity="other">Enviando %1$d alterações…</item>
     </plurals>
     <string name="msg_device_removed">Dispositivo removido</string>
     <string name="msg_device_removed_offline">Dispositivo removido. Será sincronizado quando houver conexão.</string>

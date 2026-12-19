@@ -28,22 +28,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
 import br.com.eduardoamaral.desafiointelbras.core.ui.resources.close
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
-import br.com.eduardoamaral.desafiointelbras.feature.device.R
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_name_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_save
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_title_add
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_title_edit
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppSnackbarHost
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.LoadingView
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 @Composable
 fun DeviceFormRoute(
@@ -97,11 +100,11 @@ fun DeviceFormScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(if (state.isEditing) R.string.form_title_edit else R.string.form_title_add))
+                    Text(stringResource(if (state.isEditing) Res.string.form_title_edit else Res.string.form_title_add))
                 },
                 navigationIcon = {
                     IconButton(onClick = actions.onBack) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.close))
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(CoreRes.string.close))
                     }
                 },
                 // "Salvar" como ação de texto no topo, como no wireframe.
@@ -112,7 +115,7 @@ fun DeviceFormScreen(
                         }
                     } else {
                         TextButton(onClick = actions.onSave, enabled = !state.isLoading) {
-                            Text(stringResource(R.string.form_save), style = MaterialTheme.typography.titleSmall)
+                            Text(stringResource(Res.string.form_save), style = MaterialTheme.typography.titleSmall)
                         }
                     }
                 },
@@ -142,7 +145,7 @@ fun DeviceFormScreen(
             AppTextField(
                 value = state.name,
                 onValueChange = actions.onNameChange,
-                label = stringResource(R.string.form_name_label),
+                label = stringResource(Res.string.form_name_label),
                 error = state.errorText(DeviceField.NAME),
                 enabled = !state.isSaving,
                 capitalization = KeyboardCapitalization.Sentences,

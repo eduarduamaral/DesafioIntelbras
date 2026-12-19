@@ -34,20 +34,28 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
 import br.com.eduardoamaral.desafiointelbras.core.ui.resources.cancel
 import br.com.eduardoamaral.desafiointelbras.core.ui.resources.retry
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.add_device
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.dashboard_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.devices_count
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_filtered_message
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_filtered_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_message
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.error_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.remove_confirm
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.remove_dialog_message
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.remove_dialog_title
 import br.com.eduardoamaral.desafiointelbras.ui.common.clearFocusOnTap
 import br.com.eduardoamaral.desafiointelbras.ui.common.messageRes
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppSnackbarHost
@@ -61,8 +69,10 @@ import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.DeviceSearc
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.SyncStatusBanner
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.itemPosition
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 /** Versão "com estado": liga o ViewModel à tela. */
 @Composable
@@ -146,21 +156,21 @@ fun DashboardScreen(
                     is DashboardContent.Empty -> if (content.isFiltered) {
                         MessageView(
                             icon = Icons.Outlined.SearchOff,
-                            title = stringResource(R.string.empty_filtered_title),
-                            message = stringResource(R.string.empty_filtered_message),
+                            title = stringResource(Res.string.empty_filtered_title),
+                            message = stringResource(Res.string.empty_filtered_message),
                         )
                     } else {
                         MessageView(
                             icon = Icons.Outlined.Devices,
-                            title = stringResource(R.string.empty_title),
-                            message = stringResource(R.string.empty_message),
+                            title = stringResource(Res.string.empty_title),
+                            message = stringResource(Res.string.empty_message),
                         )
                     }
                     is DashboardContent.Error -> MessageView(
                         icon = Icons.Outlined.CloudOff,
-                        title = stringResource(R.string.error_title),
+                        title = stringResource(Res.string.error_title),
                         message = stringResource(content.error.messageRes()),
-                        actionLabel = stringResource(Res.string.retry),
+                        actionLabel = stringResource(CoreRes.string.retry),
                         onAction = onRefresh,
                     )
                 }
@@ -193,10 +203,10 @@ fun DashboardScreen(
 
     if (deleteDevice != null) {
         ConfirmDestructiveDialog(
-            title = stringResource(R.string.remove_dialog_title),
-            message = stringResource(R.string.remove_dialog_message),
-            confirmLabel = stringResource(R.string.remove_confirm),
-            dismissLabel = stringResource(Res.string.cancel),
+            title = stringResource(Res.string.remove_dialog_title),
+            message = stringResource(Res.string.remove_dialog_message),
+            confirmLabel = stringResource(Res.string.remove_confirm),
+            dismissLabel = stringResource(CoreRes.string.cancel),
             onConfirm = {
                 deleteDeviceId = null
                 onDeleteDevice(deleteDevice.id)
@@ -221,13 +231,13 @@ private fun DashboardHeader(
     ) {
         Column(Modifier.clearFocusOnTap()) {
             Text(
-                text = stringResource(R.string.dashboard_title),
+                text = stringResource(Res.string.dashboard_title),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() },
             )
             // Total cadastrado, independente do filtro (como no wireframe de Favoritos).
             Text(
-                text = pluralStringResource(R.plurals.devices_count, totalCount, totalCount),
+                text = pluralStringResource(Res.plurals.devices_count, totalCount, totalCount),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -282,7 +292,7 @@ private fun AddDeviceButton(onClick: () -> Unit) {
     ) {
         Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.add_device), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(Res.string.add_device), style = MaterialTheme.typography.bodyLarge)
     }
 }
 

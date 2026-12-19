@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -26,11 +25,20 @@ import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceValidator
 import br.com.eduardoamaral.desafiointelbras.domain.model.ValidationError
-import br.com.eduardoamaral.desafiointelbras.feature.device.R
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_alarm_password_hint
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_mac_hint_counter
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_mac_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_password_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_serial_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_serial_number_hint_counter
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_type_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_username_label
 import br.com.eduardoamaral.desafiointelbras.ui.common.messageRes
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.PasswordTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.labelText
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Seletor "Alarme | Vídeo" do wireframe: trilho cinza com a opção escolhida em branco
@@ -42,7 +50,7 @@ internal fun DeviceTypeSelector(state: DeviceFormUiState, onTypeChange: (DeviceT
     val typeError = state.errorText(DeviceField.TYPE)
     val colors = MaterialTheme.colorScheme
     Text(
-        text = stringResource(R.string.form_type_label),
+        text = stringResource(Res.string.form_type_label),
         style = MaterialTheme.typography.titleSmall,
         color = if (typeError != null) colors.error else colors.onSurface,
         modifier = Modifier.padding(top = 8.dp),
@@ -95,10 +103,10 @@ internal fun VideoFields(state: DeviceFormUiState, actions: DeviceFormActions) {
     AppTextField(
         value = state.serial,
         onValueChange = actions.onSerialChange,
-        label = stringResource(R.string.form_serial_label),
+        label = stringResource(Res.string.form_serial_label),
         error = state.errorText(DeviceField.SERIAL),
         supportingText = stringResource(
-            R.string.form_serial_number_hint_counter,
+            Res.string.form_serial_number_hint_counter,
             state.serial.length,
             DeviceValidator.SERIAL_MAX_LENGTH,
         ),
@@ -108,14 +116,14 @@ internal fun VideoFields(state: DeviceFormUiState, actions: DeviceFormActions) {
     AppTextField(
         value = state.username,
         onValueChange = actions.onUsernameChange,
-        label = stringResource(R.string.form_username_label),
+        label = stringResource(Res.string.form_username_label),
         error = state.errorText(DeviceField.USERNAME),
         enabled = !state.isSaving,
     )
     PasswordTextField(
         value = state.password,
         onValueChange = actions.onPasswordChange,
-        label = stringResource(R.string.form_password_label),
+        label = stringResource(Res.string.form_password_label),
         error = state.errorText(DeviceField.PASSWORD),
         enabled = !state.isSaving,
     )
@@ -126,10 +134,10 @@ internal fun AlarmFields(state: DeviceFormUiState, actions: DeviceFormActions) {
     AppTextField(
         value = state.macAddress,
         onValueChange = actions.onMacAddressChange,
-        label = stringResource(R.string.form_mac_label),
+        label = stringResource(Res.string.form_mac_label),
         error = state.errorText(DeviceField.MAC_ADDRESS),
         supportingText = stringResource(
-            R.string.form_mac_hint_counter,
+            Res.string.form_mac_hint_counter,
             state.macAddress.length,
             DeviceValidator.MAC_LENGTH,
         ),
@@ -139,9 +147,9 @@ internal fun AlarmFields(state: DeviceFormUiState, actions: DeviceFormActions) {
     PasswordTextField(
         value = state.password,
         onValueChange = actions.onPasswordChange,
-        label = stringResource(R.string.form_password_label),
+        label = stringResource(Res.string.form_password_label),
         error = state.errorText(DeviceField.PASSWORD),
-        supportingText = stringResource(R.string.form_alarm_password_hint),
+        supportingText = stringResource(Res.string.form_alarm_password_hint),
         enabled = !state.isSaving,
         numeric = true,
     )

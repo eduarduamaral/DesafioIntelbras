@@ -1,6 +1,8 @@
 package br.com.eduardoamaral.desafiointelbras.ui.common
 
-import br.com.eduardoamaral.desafiointelbras.core.ui.R
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.error_invalid_data
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.error_invalid_data_detail
 import br.com.eduardoamaral.desafiointelbras.domain.model.AppError
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -11,11 +13,11 @@ class AppErrorMessagesTest {
     @Test
     fun `snackbar mostra o motivo do servidor quando existe`() {
         assertEquals(
-            UserMessage(R.string.error_invalid_data_detail, isError = true, formatArgs = listOf("Invalid MAC")),
+            UserMessage(Res.string.error_invalid_data_detail, isError = true, formatArgs = listOf("Invalid MAC")),
             AppError.InvalidData("Invalid MAC").toUserMessage(),
         )
         assertEquals(
-            UserMessage(R.string.error_invalid_data, isError = true),
+            UserMessage(Res.string.error_invalid_data, isError = true),
             AppError.InvalidData(null).toUserMessage(),
         )
     }

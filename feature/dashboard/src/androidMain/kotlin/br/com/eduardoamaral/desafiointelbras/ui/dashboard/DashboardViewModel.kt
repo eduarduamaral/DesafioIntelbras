@@ -9,7 +9,14 @@ import br.com.eduardoamaral.desafiointelbras.domain.model.Outcome
 import br.com.eduardoamaral.desafiointelbras.domain.model.SyncEvent
 import br.com.eduardoamaral.desafiointelbras.domain.network.NetworkMonitor
 import br.com.eduardoamaral.desafiointelbras.domain.repository.DeviceRepository
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_create_rejected
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_create_rejected_conflict
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_delete_rejected
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_device_removed
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_device_removed_offline
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_removed_on_server
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.msg_update_rejected
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessage
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessageBus
 import br.com.eduardoamaral.desafiointelbras.ui.common.toUserMessage
@@ -93,15 +100,15 @@ class DashboardViewModel(
             repository.syncEvents.collect { event ->
                 // when exaustivo: um aviso novo no domínio não compila até ganhar sua mensagem.
                 val text = when (event) {
-                    is SyncEvent.DeleteRejected -> R.string.msg_delete_rejected
+                    is SyncEvent.DeleteRejected -> Res.string.msg_delete_rejected
                     is SyncEvent.CreateRejected ->
                         if (event.error == AppError.Conflict) {
-                            R.string.msg_create_rejected_conflict
+                            Res.string.msg_create_rejected_conflict
                         } else {
-                            R.string.msg_create_rejected
+                            Res.string.msg_create_rejected
                         }
-                    is SyncEvent.UpdateRejected -> R.string.msg_update_rejected
-                    is SyncEvent.RemovedOnServer -> R.string.msg_removed_on_server
+                    is SyncEvent.UpdateRejected -> Res.string.msg_update_rejected
+                    is SyncEvent.RemovedOnServer -> Res.string.msg_removed_on_server
                 }
                 messageBus.send(UserMessage(text, isError = true, formatArgs = listOf(event.deviceName)))
             }
@@ -142,7 +149,11 @@ class DashboardViewModel(
             when (val result = repository.delete(id)) {
                 // Some da lista nos dois casos; offline, o texto avisa que o servidor ainda não sabe.
                 is Outcome.Success -> {
-                    val text = if (isOnline.value) R.string.msg_device_removed else R.string.msg_device_removed_offline
+                    val text = if (isOnline.value) {
+                        Res.string.msg_device_removed
+                    } else {
+                        Res.string.msg_device_removed_offline
+                    }
                     messageBus.send(UserMessage(text))
                 }
                 is Outcome.Failure ->

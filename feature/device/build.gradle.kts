@@ -10,8 +10,7 @@ kotlin {
         compileSdk = 36
         minSdk = 29
 
-        // Testes dos ViewModels na JVM. Com os recursos incluídos, o R (textos das mensagens)
-        // fica no classpath do teste.
+        // Testes dos ViewModels na JVM (testAndroidHostTest).
         withHostTest {
             isIncludeAndroidResources = true
         }
@@ -19,7 +18,8 @@ kotlin {
         withDeviceTest {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
-        // Desligado por padrão num módulo KMP; sem ele os textos (res/values) não entram no módulo.
+        // Desligado por padrão num módulo KMP; sem ele os recursos do Compose Resources (textos
+        // em composeResources) não entram no APK.
         androidResources {
             enable = true
         }
@@ -46,4 +46,14 @@ kotlin {
             implementation(libs.androidx.espresso.core)
         }
     }
+}
+
+compose.resources {
+    // Público para os testes do módulo (androidHostTest e androidDeviceTest) usarem o Res sem
+    // depender da visibilidade internal entre compilações.
+    publicResClass = true
+    // Cada módulo gera o seu próprio Res; o do :core:ui fica em outro pacote (import "as CoreRes").
+    packageOfResClass = "br.com.eduardoamaral.desafiointelbras.feature.device.resources"
+    // "auto" só gera o Res se o módulo declarar a biblioteca de recursos; aqui ela vem do :core:ui.
+    generateResClass = always
 }

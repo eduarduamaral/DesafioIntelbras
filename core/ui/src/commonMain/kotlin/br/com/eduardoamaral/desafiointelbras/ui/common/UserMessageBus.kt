@@ -1,14 +1,14 @@
 package br.com.eduardoamaral.desafiointelbras.ui.common
 
-import androidx.annotation.StringRes
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import org.jetbrains.compose.resources.StringResource
 
 data class UserMessage(
-    @param:StringRes val textRes: Int,
+    val text: StringResource,
     val isError: Boolean = false,
-    /** Valores para os %1$s da string. */
+    /** Valores para os %1$s da string (Compose Resources só aceita %<n>$s e %<n>$d). */
     val formatArgs: List<Any> = emptyList(),
 )
 

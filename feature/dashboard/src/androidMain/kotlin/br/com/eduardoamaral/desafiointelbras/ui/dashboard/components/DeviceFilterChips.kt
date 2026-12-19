@@ -12,10 +12,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.filter_alarms
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.filter_all
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.filter_cameras
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.filter_favorites
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DeviceFilterChips(
@@ -46,9 +51,9 @@ fun DeviceFilterChips(
     }
 }
 
-private fun DeviceFilter.labelRes(): Int = when (this) {
-    DeviceFilter.ALL -> R.string.filter_all
-    DeviceFilter.FAVORITES -> R.string.filter_favorites
-    DeviceFilter.VIDEO -> R.string.filter_cameras
-    DeviceFilter.ALARM -> R.string.filter_alarms
+private fun DeviceFilter.labelRes(): StringResource = when (this) {
+    DeviceFilter.ALL -> Res.string.filter_all
+    DeviceFilter.FAVORITES -> Res.string.filter_favorites
+    DeviceFilter.VIDEO -> Res.string.filter_cameras
+    DeviceFilter.ALARM -> Res.string.filter_alarms
 }

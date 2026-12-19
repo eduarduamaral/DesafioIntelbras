@@ -1,6 +1,5 @@
 package br.com.eduardoamaral.desafiointelbras.ui.dashboard
 
-import android.content.Context
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,23 +14,36 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.error_unauthorized
 import br.com.eduardoamaral.desafiointelbras.core.ui.resources.retry
 import br.com.eduardoamaral.desafiointelbras.domain.model.AppError
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_favorite
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_remove
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.device_options
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.device_pending_sync
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.devices_count
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_message
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.empty_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.error_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.filter_cameras
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.remove_confirm
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.remove_dialog_title
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.sync_offline_pending
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
 import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 /**
  * Testa a tela "sem estado": recebe um DashboardUiState pronto e registra os callbacks.
@@ -44,10 +56,12 @@ class DashboardScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
+    // Os textos estão no Compose Resources; getString e getPluralString são suspend.
+    private fun string(resource: StringResource, vararg args: Any): String =
+        runBlocking { getString(resource, *args) }
 
-    // Os textos de UI do :core:ui estão no Compose Resources; getString é suspend.
-    private fun string(resource: StringResource): String = runBlocking { getString(resource) }
+    private fun plural(resource: PluralStringResource, quantity: Int, vararg args: Any): String =
+        runBlocking { getPluralString(resource, quantity, *args) }
 
     private val camera = Device("v1", "Câmera garagem", DeviceDetails.Video("ABC123", "admin", "1234"))
     private val alarm = Device("a1", "Central escritório", DeviceDetails.Alarm("1A2B3C4D5E6F", "1234"))
@@ -93,7 +107,7 @@ class DashboardScreenTest {
 
         composeRule.onNodeWithText("Câmera garagem").assertExists()
         composeRule.onNodeWithText("Central escritório").assertExists()
-        composeRule.onNodeWithText(context.resources.getQuantityString(R.plurals.devices_count, 2, 2))
+        composeRule.onNodeWithText(plural(Res.plurals.devices_count, 2, 2))
             .assertExists()
     }
 
@@ -102,7 +116,7 @@ class DashboardScreenTest {
         setScreen(withDevices())
 
         composeRule.onNode(hasSetTextAction()).performTextInput("gar")
-        composeRule.onNodeWithText(context.getString(R.string.filter_cameras)).performClick()
+        composeRule.onNodeWithText(string(Res.string.filter_cameras)).performClick()
 
         assertEquals(listOf("gar"), queries)
         assertEquals(listOf(DeviceFilter.VIDEO), filters)
@@ -112,16 +126,16 @@ class DashboardScreenTest {
     fun removerPeloMenuPedeConfirmacaoAntesDeApagar() {
         setScreen(withDevices())
 
-        composeRule.onNodeWithContentDescription(context.getString(R.string.device_options, camera.name))
+        composeRule.onNodeWithContentDescription(string(Res.string.device_options, camera.name))
             .performClick()
-        composeRule.onNodeWithText(context.getString(R.string.action_favorite)).assertExists()
-        composeRule.onNodeWithText(context.getString(R.string.action_remove)).performClick()
+        composeRule.onNodeWithText(string(Res.string.action_favorite)).assertExists()
+        composeRule.onNodeWithText(string(Res.string.action_remove)).performClick()
 
         // Nada é apagado só por tocar em "Remover": primeiro vem a confirmação.
-        composeRule.onNodeWithText(context.getString(R.string.remove_dialog_title)).assertExists()
+        composeRule.onNodeWithText(string(Res.string.remove_dialog_title)).assertExists()
         assertEquals(emptyList<String>(), deleted)
 
-        composeRule.onNodeWithText(context.getString(R.string.remove_confirm)).performClick()
+        composeRule.onNodeWithText(string(Res.string.remove_confirm)).performClick()
         assertEquals(listOf(camera.id), deleted)
     }
 
@@ -129,17 +143,17 @@ class DashboardScreenTest {
     fun listaVaziaMostraOrientacaoParaCadastrar() {
         setScreen(DashboardUiState(isLoadingLocal = false))
 
-        composeRule.onNodeWithText(context.getString(R.string.empty_title)).assertExists()
-        composeRule.onNodeWithText(context.getString(R.string.empty_message)).assertExists()
+        composeRule.onNodeWithText(string(Res.string.empty_title)).assertExists()
+        composeRule.onNodeWithText(string(Res.string.empty_message)).assertExists()
     }
 
     @Test
     fun erroSemDadosLocaisPermiteTentarDeNovo() {
         setScreen(DashboardUiState(isLoadingLocal = false, error = AppError.Unauthorized))
 
-        composeRule.onNodeWithText(context.getString(R.string.error_title)).assertExists()
-        composeRule.onNodeWithText(context.getString(CoreUiR.string.error_unauthorized)).assertExists()
-        composeRule.onNodeWithText(string(Res.string.retry)).performClick()
+        composeRule.onNodeWithText(string(Res.string.error_title)).assertExists()
+        composeRule.onNodeWithText(string(CoreRes.string.error_unauthorized)).assertExists()
+        composeRule.onNodeWithText(string(CoreRes.string.retry)).performClick()
 
         assertEquals(1, refreshes)
     }
@@ -148,7 +162,7 @@ class DashboardScreenTest {
     fun semConexaoComFilaMostraQuantasAlteracoesAguardam() {
         setScreen(withDevices().copy(isOnline = false, pendingCount = 2))
 
-        composeRule.onNodeWithText(context.resources.getQuantityString(R.plurals.sync_offline_pending, 2, 2))
+        composeRule.onNodeWithText(plural(Res.plurals.sync_offline_pending, 2, 2))
             .assertExists()
     }
 
@@ -157,7 +171,7 @@ class DashboardScreenTest {
         setScreen(withDevices().copy(devices = listOf(camera.copy(isPendingSync = true), alarm)))
 
         // Só o item pendente ganha a marca.
-        composeRule.onAllNodesWithText(context.getString(R.string.device_pending_sync), substring = true)
+        composeRule.onAllNodesWithText(string(Res.string.device_pending_sync), substring = true)
             .assertCountEquals(1)
     }
 }

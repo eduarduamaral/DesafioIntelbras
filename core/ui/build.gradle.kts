@@ -2,8 +2,7 @@
 // barramento de Snackbars. Conhece o domínio (para traduzir erros), nunca os dados.
 // Kotlin Multiplatform com Compose Multiplatform. Em src/commonMain: tema, componentes e os
 // recursos visuais (textos, fonte e ícones em composeResources), que funcionam no Android e no iOS.
-// Em src/androidMain: o que ainda depende do Android (UserMessage com @StringRes, erros em
-// res/values), até as features migrarem também.
+// Os textos de erro e a UserMessage (que guarda um StringResource) também estão em commonMain.
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)
@@ -19,13 +18,12 @@ kotlin {
         compileSdk = 36
         minSdk = 29
 
-        // Testes na JVM, sem aparelho (testAndroidHostTest). Com os recursos incluídos, o R
-        // (textos da UserMessage) fica no classpath do teste.
+        // Testes na JVM, sem aparelho (testAndroidHostTest).
         withHostTest {
             isIncludeAndroidResources = true
         }
         // Desligado por padrão num módulo KMP. Sem ele o APK não recebe os recursos do Compose
-        // Resources (o app quebra ao abrir com MissingResourceException) nem o R dos erros.
+        // Resources (o app quebra ao abrir com MissingResourceException).
         androidResources {
             enable = true
         }

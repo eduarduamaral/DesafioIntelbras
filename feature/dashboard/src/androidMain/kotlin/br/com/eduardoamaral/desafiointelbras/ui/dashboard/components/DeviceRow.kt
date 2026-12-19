@@ -32,15 +32,17 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.device_options
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.device_pending_sync
 import br.com.eduardoamaral.desafiointelbras.ui.components.DeviceTypeIcon
 import br.com.eduardoamaral.desafiointelbras.ui.components.formatMac
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Borda de 1dp (#F1F1F1) em volta do card inteiro, não de cada item.
@@ -84,7 +86,7 @@ private fun PendingSyncLabel() {
     )
     Spacer(Modifier.width(4.dp))
     Text(
-        text = stringResource(R.string.device_pending_sync),
+        text = stringResource(Res.string.device_pending_sync),
         style = MaterialTheme.typography.bodySmall,
         color = color,
         maxLines = 1,
@@ -155,7 +157,7 @@ fun DeviceRow(
             IconButton(onClick = onMoreClick) {
                 Icon(
                     imageVector = Icons.Filled.MoreVert,
-                    contentDescription = stringResource(R.string.device_options, device.name),
+                    contentDescription = stringResource(Res.string.device_options, device.name),
                 )
             }
         }

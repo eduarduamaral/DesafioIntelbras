@@ -37,17 +37,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
 import br.com.eduardoamaral.desafiointelbras.core.ui.resources.navigate_back
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
-import br.com.eduardoamaral.desafiointelbras.feature.device.R
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.copied
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.copy_value
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.details_not_found
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.details_title
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.details_type
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_mac_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_serial_label
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.form_username_label
 import br.com.eduardoamaral.desafiointelbras.ui.components.DeviceTypeIcon
 import br.com.eduardoamaral.desafiointelbras.ui.components.LoadingView
 import br.com.eduardoamaral.desafiointelbras.ui.components.MessageView
@@ -58,6 +64,7 @@ import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 @Composable
 fun DeviceDetailsRoute(
@@ -75,12 +82,12 @@ fun DeviceDetailsScreen(state: DeviceDetailsUiState, onBack: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.details_title)) },
+                title = { Text(stringResource(Res.string.details_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.navigate_back),
+                            contentDescription = stringResource(CoreRes.string.navigate_back),
                         )
                     }
                 },
@@ -93,7 +100,7 @@ fun DeviceDetailsScreen(state: DeviceDetailsUiState, onBack: () -> Unit) {
             DeviceDetailsUiState.Loading -> LoadingView(modifier)
             DeviceDetailsUiState.NotFound -> MessageView(
                 icon = Icons.Outlined.SearchOff,
-                title = stringResource(R.string.details_not_found),
+                title = stringResource(Res.string.details_not_found),
                 message = null,
                 modifier = modifier,
             )
@@ -126,14 +133,14 @@ private fun DeviceDetailsContent(device: Device, modifier: Modifier = Modifier) 
             }
         }
         InfoCard {
-            InfoRow(stringResource(R.string.details_type), device.type.labelText())
+            InfoRow(stringResource(Res.string.details_type), device.type.labelText())
             when (val details = device.details) {
                 is DeviceDetails.Video -> {
-                    InfoRow(stringResource(R.string.form_serial_label), details.serial, copyable = true)
-                    InfoRow(stringResource(R.string.form_username_label), details.username)
+                    InfoRow(stringResource(Res.string.form_serial_label), details.serial, copyable = true)
+                    InfoRow(stringResource(Res.string.form_username_label), details.username)
                 }
                 is DeviceDetails.Alarm ->
-                    InfoRow(stringResource(R.string.form_mac_label), details.macAddress.formatMac(), copyable = true)
+                    InfoRow(stringResource(Res.string.form_mac_label), details.macAddress.formatMac(), copyable = true)
             }
         }
     }
@@ -180,7 +187,7 @@ private fun CopyButton(label: String, value: String) {
     val clipboard = LocalClipboard.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val copiedMessage = stringResource(R.string.copied)
+    val copiedMessage = stringResource(Res.string.copied)
     IconButton(
         onClick = {
             scope.launch {
@@ -195,7 +202,7 @@ private fun CopyButton(label: String, value: String) {
     ) {
         Icon(
             imageVector = Icons.Outlined.ContentCopy,
-            contentDescription = stringResource(R.string.copy_value, label),
+            contentDescription = stringResource(Res.string.copy_value, label),
             modifier = Modifier.size(18.dp),
         )
     }

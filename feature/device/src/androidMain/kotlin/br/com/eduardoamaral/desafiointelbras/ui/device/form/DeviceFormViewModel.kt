@@ -3,6 +3,7 @@ package br.com.eduardoamaral.desafiointelbras.ui.device.form
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.error_not_found
 import br.com.eduardoamaral.desafiointelbras.domain.model.AppError
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
@@ -13,7 +14,10 @@ import br.com.eduardoamaral.desafiointelbras.domain.model.Outcome
 import br.com.eduardoamaral.desafiointelbras.domain.model.ValidationError
 import br.com.eduardoamaral.desafiointelbras.domain.model.WriteResult
 import br.com.eduardoamaral.desafiointelbras.domain.repository.DeviceRepository
-import br.com.eduardoamaral.desafiointelbras.feature.device.R
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.msg_device_created
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.msg_device_updated
+import br.com.eduardoamaral.desafiointelbras.feature.device.resources.msg_saved_offline
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessage
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessageBus
 import br.com.eduardoamaral.desafiointelbras.ui.common.toUserMessage
@@ -24,7 +28,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res as CoreRes
 
 data class DeviceFormUiState(
     val isEditing: Boolean = false,
@@ -71,7 +75,7 @@ class DeviceFormViewModel(
             val device = repository.observeDevice(id).first()
             if (device == null) {
                 // Removido em outra tela/sincronização enquanto o form abria.
-                messageBus.send(UserMessage(CoreUiR.string.error_not_found, isError = true))
+                messageBus.send(UserMessage(CoreRes.string.error_not_found, isError = true))
                 _uiState.update { it.copy(isLoading = false, shouldClose = true) } // fecha a tela
                 return@launch
             }
@@ -138,9 +142,9 @@ class DeviceFormViewModel(
             when (result) {
                 is Outcome.Success -> {
                     val text = when {
-                        result.data is WriteResult.Queued -> R.string.msg_saved_offline
-                        deviceId == null -> R.string.msg_device_created
-                        else -> R.string.msg_device_updated
+                        result.data is WriteResult.Queued -> Res.string.msg_saved_offline
+                        deviceId == null -> Res.string.msg_device_created
+                        else -> Res.string.msg_device_updated
                     }
                     messageBus.send(UserMessage(text))
                     _uiState.update { it.copy(isSaving = false, shouldClose = true) }

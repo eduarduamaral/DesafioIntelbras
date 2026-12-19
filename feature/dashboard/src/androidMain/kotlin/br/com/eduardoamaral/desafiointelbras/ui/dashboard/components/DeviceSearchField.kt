@@ -30,10 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.search_clear
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.search_placeholder
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Campo de busca: pílula com lupa e botão de limpar quando há texto.
@@ -81,7 +83,7 @@ fun DeviceSearchField(
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) {
                         Text(
-                            text = stringResource(R.string.search_placeholder),
+                            text = stringResource(Res.string.search_placeholder),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurfaceVariant,
                         )
@@ -92,7 +94,7 @@ fun DeviceSearchField(
                     IconButton(onClick = { onQueryChange("") }) {
                         Icon(
                             imageVector = Icons.Filled.Cancel,
-                            contentDescription = stringResource(R.string.search_clear),
+                            contentDescription = stringResource(Res.string.search_clear),
                             tint = colors.onSurface,
                             modifier = Modifier.size(18.dp),
                         )

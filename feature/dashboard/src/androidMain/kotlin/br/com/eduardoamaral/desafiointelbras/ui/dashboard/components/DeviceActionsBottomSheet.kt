@@ -31,12 +31,17 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_edit
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_favorite
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_info
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_remove
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.action_unfavorite
 import br.com.eduardoamaral.desafiointelbras.ui.components.kindText
+import org.jetbrains.compose.resources.stringResource
 
 /** Menu de ações do wireframe: título com o tipo e a remoção separada por divisória, em vermelho. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,10 +73,12 @@ fun DeviceActionsBottomSheet(
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
             )
-            SheetAction(stringResource(R.string.action_info), onInfo) { Icon(Icons.Outlined.Info, null) }
-            SheetAction(stringResource(R.string.action_edit), onEdit) { Icon(Icons.Outlined.Edit, null) }
+            SheetAction(stringResource(Res.string.action_info), onInfo) { Icon(Icons.Outlined.Info, null) }
+            SheetAction(stringResource(Res.string.action_edit), onEdit) { Icon(Icons.Outlined.Edit, null) }
             SheetAction(
-                label = stringResource(if (device.isFavorite) R.string.action_unfavorite else R.string.action_favorite),
+                label = stringResource(
+                    if (device.isFavorite) Res.string.action_unfavorite else Res.string.action_favorite,
+                ),
                 onClick = onToggleFavorite,
             ) {
                 if (device.isFavorite) StarOffIcon() else Icon(Icons.Outlined.StarOutline, null)
@@ -81,7 +88,7 @@ fun DeviceActionsBottomSheet(
                 color = MaterialTheme.colorScheme.outline,
             )
             SheetAction(
-                label = stringResource(R.string.action_remove),
+                label = stringResource(Res.string.action_remove),
                 onClick = onRemove,
                 color = MaterialTheme.colorScheme.error,
             ) { Icon(Icons.Outlined.Delete, null) }

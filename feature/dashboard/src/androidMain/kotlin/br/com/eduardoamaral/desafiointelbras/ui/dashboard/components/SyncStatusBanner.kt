@@ -24,16 +24,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.Res
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.sync_offline
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.sync_offline_pending
+import br.com.eduardoamaral.desafiointelbras.feature.dashboard.resources.sync_pending
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.SyncBanner
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Aviso discreto sobre conexão e fila de envio. Fica no cabeçalho (e não num Snackbar)
@@ -54,12 +57,12 @@ fun SyncStatusBanner(banner: SyncBanner?, modifier: Modifier = Modifier) {
     ) {
         val current = lastBanner ?: return@AnimatedVisibility
         val (icon, text) = when (current) {
-            SyncBanner.Offline -> Icons.Outlined.CloudOff to stringResource(R.string.sync_offline)
+            SyncBanner.Offline -> Icons.Outlined.CloudOff to stringResource(Res.string.sync_offline)
             is SyncBanner.OfflineWithPending ->
                 Icons.Outlined.CloudOff to
-                    pluralStringResource(R.plurals.sync_offline_pending, current.count, current.count)
+                    pluralStringResource(Res.plurals.sync_offline_pending, current.count, current.count)
             is SyncBanner.Syncing ->
-                Icons.Outlined.Sync to pluralStringResource(R.plurals.sync_pending, current.count, current.count)
+                Icons.Outlined.Sync to pluralStringResource(Res.plurals.sync_pending, current.count, current.count)
         }
         Row(
             modifier = Modifier

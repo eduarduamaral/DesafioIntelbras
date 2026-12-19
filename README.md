@@ -31,16 +31,16 @@ Testes:
 
 ```bash
 # ViewModels, repositório, fila offline, worker, validação e regras de estado
-./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :tools:mock-api:test
+./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :tools:mock-api:test
 
 # Room com SQLite real (DAO, fila, migrações) e telas com Compose UI Test (precisa de emulador/dispositivo)
 ./gradlew connectedDebugAndroidTest :core:data:connectedAndroidDeviceTest
 
 # Tudo de uma vez, como antes de cada commit
-./gradlew detekt lintDebug testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :tools:mock-api:test connectedDebugAndroidTest :core:data:connectedAndroidDeviceTest
+./gradlew detekt lintDebug testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :tools:mock-api:test connectedDebugAndroidTest :core:data:connectedAndroidDeviceTest
 ```
 
-`:core:domain` e `:core:data` são Kotlin Multiplatform e têm nomes de tarefa próprios. No domínio, `jvmTest` roda os testes no alvo usado pelo Android, e no Mac `:core:domain:allTests` roda também no simulador do iOS. Nos dados, os testes de `commonTest` (repositório, fila, Ktor, mappers) rodam na JVM com `testAndroidHostTest` e no simulador do iOS com `:core:data:allTests` (só no Mac); os de banco (DAO e migrações) rodam no aparelho Android com `connectedAndroidDeviceTest`. `:tools:mock-api` é Kotlin/JVM, então a tarefa dele é `test`. O `:core:testing` (fakes compartilhados) é KMP e não tem testes próprios. Os relatórios ficam em `<módulo>/build/reports/`.
+`:core:domain`, `:core:data` e `:core:ui` são Kotlin Multiplatform e têm nomes de tarefa próprios (no `:core:ui`, `testAndroidHostTest`; o Android Lint não roda em módulo KMP, então `lintDebug` cobre `:app` e as features). No domínio, `jvmTest` roda os testes no alvo usado pelo Android, e no Mac `:core:domain:allTests` roda também no simulador do iOS. Nos dados, os testes de `commonTest` (repositório, fila, Ktor, mappers) rodam na JVM com `testAndroidHostTest` e no simulador do iOS com `:core:data:allTests` (só no Mac); os de banco (DAO e migrações) rodam no aparelho Android com `connectedAndroidDeviceTest`. `:tools:mock-api` é Kotlin/JVM, então a tarefa dele é `test`. O `:core:testing` (fakes compartilhados) é KMP e não tem testes próprios. Os relatórios ficam em `<módulo>/build/reports/`.
 
 ### API falsa local
 

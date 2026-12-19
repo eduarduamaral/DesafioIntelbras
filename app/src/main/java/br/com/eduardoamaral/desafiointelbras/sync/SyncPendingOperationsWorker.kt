@@ -1,14 +1,11 @@
 package br.com.eduardoamaral.desafiointelbras.sync
 
 import android.content.Context
-import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.ListenableWorker
 import androidx.work.WorkerParameters
 import br.com.eduardoamaral.desafiointelbras.domain.model.PendingSyncResult
 import br.com.eduardoamaral.desafiointelbras.domain.repository.DeviceRepository
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
 
 /**
  * Envia a fila de operações pendentes quando há conexão.
@@ -17,10 +14,9 @@ import dagger.assisted.AssistedInject
  * repositório, que é testado com fakes. O worker só traduz o resultado para o WorkManager.
  * O repositório usa o mesmo Mutex do refresh, então os dois nunca rodam ao mesmo tempo.
  */
-@HiltWorker
-class SyncPendingOperationsWorker @AssistedInject constructor(
-    @Assisted context: Context,
-    @Assisted params: WorkerParameters,
+class SyncPendingOperationsWorker(
+    context: Context,
+    params: WorkerParameters,
     private val repository: DeviceRepository,
 ) : CoroutineWorker(context, params) {
 

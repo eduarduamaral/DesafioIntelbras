@@ -8,10 +8,7 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import br.com.eduardoamaral.desafiointelbras.data.sync.SyncScheduler
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Agenda o [SyncPendingOperationsWorker] com o WorkManager:
@@ -22,10 +19,7 @@ import javax.inject.Singleton
  *   garantindo que uma operação enfileirada durante o envio não fique esquecida;
  * - backoff exponencial: em falha temporária, espera cada vez mais antes de tentar de novo.
  */
-@Singleton
-class WorkManagerSyncScheduler @Inject constructor(
-    @param:ApplicationContext private val context: Context,
-) : SyncScheduler {
+class WorkManagerSyncScheduler(private val context: Context) : SyncScheduler {
 
     override fun schedule() {
         val request = OneTimeWorkRequestBuilder<SyncPendingOperationsWorker>()

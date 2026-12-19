@@ -40,7 +40,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
@@ -59,6 +58,7 @@ import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.DeviceSearc
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.SyncStatusBanner
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.itemPosition
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.koin.compose.viewmodel.koinViewModel
 import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 /** Versão "com estado": liga o ViewModel à tela. */
@@ -68,7 +68,7 @@ fun DashboardRoute(
     onAddDevice: () -> Unit,
     onEditDevice: (String) -> Unit,
     onOpenDetails: (String) -> Unit,
-    viewModel: DashboardViewModel = hiltViewModel(),
+    viewModel: DashboardViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     DashboardScreen(

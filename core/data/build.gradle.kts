@@ -2,7 +2,7 @@
 // montados pelo DataContainer. Código comum em src/commonMain; o que é de cada plataforma
 // em src/androidMain (Room com Context, OkHttp, ConnectivityManager) e src/iosMain
 // (Room com SQLite embutido, Darwin, NWPathMonitor).
-// Sem Hilt nem WorkManager: esses são do :app. As features não dependem deste módulo.
+// Sem Koin nem WorkManager: esses são do :app. As features não dependem deste módulo.
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kotlin.multiplatform.library)

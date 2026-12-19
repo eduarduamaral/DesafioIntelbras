@@ -18,11 +18,11 @@ import io.ktor.client.engine.HttpClientEngine
  * às duas plataformas: cada uma só entrega as peças que dependem dela (o banco, o engine
  * HTTP, o monitor de rede e o agendador do envio da fila).
  *
- * - Android: o Hilt do :app chama [createAndroidDataContainer] e repassa [repository] e
+ * - Android: o Koin do :app chama [createAndroidDataContainer] e repassa [repository] e
  *   [networkMonitor] às telas.
  * - iOS: o app chama a fábrica do iOS e usa as mesmas classes.
  *
- * Sem framework de injeção aqui de propósito: o Hilt só existe no Android.
+ * Sem framework de injeção aqui de propósito: quem monta o app escolhe como guardar o container.
  * Crie um só por app (o repositório guarda o Mutex e a fila em memória).
  */
 class DataContainer internal constructor(

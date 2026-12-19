@@ -32,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
@@ -41,13 +40,14 @@ import br.com.eduardoamaral.desafiointelbras.ui.components.AppSnackbarHost
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.LoadingView
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.koin.compose.viewmodel.koinViewModel
 import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 @Composable
 fun DeviceFormRoute(
     snackbarHostState: SnackbarHostState,
     onBack: () -> Unit,
-    viewModel: DeviceFormViewModel = hiltViewModel(),
+    viewModel: DeviceFormViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 

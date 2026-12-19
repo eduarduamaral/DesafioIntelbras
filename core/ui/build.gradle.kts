@@ -3,7 +3,6 @@
 plugins {
     alias(libs.plugins.desafio.android.library)
     alias(libs.plugins.desafio.android.compose)
-    alias(libs.plugins.desafio.hilt)
 }
 
 android {
@@ -12,6 +11,7 @@ android {
 
 dependencies {
     api(project(":core:domain"))
+    implementation(libs.koin.core)
 
     // api: os componentes expõem tipos do Compose (Modifier, ImageVector...) para as features.
     api(libs.androidx.compose.material3)

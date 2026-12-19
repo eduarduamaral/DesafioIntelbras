@@ -3,15 +3,14 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 
 /**
- * Módulo de feature: biblioteca Android com Compose e Hilt, mais o que toda tela usa
- * (ViewModel, Navigation type-safe e os módulos core). Uma feature nunca depende de
+ * Módulo de feature: biblioteca Android com Compose, mais o que toda tela usa
+ * (ViewModel com Koin, Navigation type-safe e os módulos core). Uma feature nunca depende de
  * :core:data nem de outra feature; quem liga as features é o :app.
  */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("desafio.android.library")
         pluginManager.apply("desafio.android.compose")
-        pluginManager.apply("desafio.hilt")
         // Rotas @Serializable do Navigation.
         pluginManager.apply(libs.pluginId("kotlin-serialization"))
         dependencies {
@@ -21,7 +20,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             "implementation"(libs.library("androidx-lifecycle-runtime-compose"))
             "implementation"(libs.library("androidx-lifecycle-viewmodel-compose"))
             "implementation"(libs.library("androidx-navigation-compose"))
-            "implementation"(libs.library("hilt-lifecycle-viewmodel-compose"))
+            // koinViewModel() nas telas e viewModelOf() no módulo Koin de cada feature.
+            "implementation"(libs.library("koin-compose-viewmodel"))
             "implementation"(libs.library("kotlinx-serialization-json"))
 
             "testImplementation"(project(":core:testing"))

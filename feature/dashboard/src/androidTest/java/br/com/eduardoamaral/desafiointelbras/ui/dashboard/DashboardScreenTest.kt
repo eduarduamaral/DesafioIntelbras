@@ -30,7 +30,7 @@ import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 /**
  * Testa a tela "sem estado": recebe um DashboardUiState pronto e registra os callbacks.
- * Não precisa de ViewModel, Hilt, banco nem rede; as regras de estado já são cobertas
+ * Não precisa de ViewModel, Koin, banco nem rede; as regras de estado já são cobertas
  * nos testes unitários, aqui o foco é o que o usuário vê e toca.
  */
 @RunWith(AndroidJUnit4::class)

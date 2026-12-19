@@ -18,14 +18,12 @@ import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessage
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessageBus
 import br.com.eduardoamaral.desafiointelbras.ui.common.toUserMessage
 import br.com.eduardoamaral.desafiointelbras.ui.device.navigation.DEVICE_ID_ARG
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 data class DeviceFormUiState(
@@ -46,8 +44,7 @@ data class DeviceFormUiState(
     val canChangeType: Boolean get() = !isEditing && !isSaving
 }
 
-@HiltViewModel
-class DeviceFormViewModel @Inject constructor(
+class DeviceFormViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: DeviceRepository,
     private val messageBus: UserMessageBus,

@@ -7,14 +7,11 @@ import androidx.activity.enableEdgeToEdge
 import br.com.eduardoamaral.desafiointelbras.ui.common.UserMessageBus
 import br.com.eduardoamaral.desafiointelbras.ui.navigation.AppNavHost
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import org.koin.android.ext.android.inject
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var messageBus: UserMessageBus
+    private val messageBus: UserMessageBus by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

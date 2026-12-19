@@ -1,10 +1,9 @@
 import java.util.Properties
 
-// SDKs, Java, lint, detekt, Compose e Hilt vêm dos convention plugins (build-logic).
+// SDKs, Java, lint, detekt e Compose vêm dos convention plugins (build-logic).
 plugins {
     alias(libs.plugins.desafio.android.application)
     alias(libs.plugins.desafio.android.compose)
-    alias(libs.plugins.desafio.hilt)
 }
 
 // O token da API NÃO é versionado: vem do local.properties (ignorado pelo Git)
@@ -48,7 +47,7 @@ android {
 
 dependencies {
     implementation(project(":core:domain"))
-    // Só o :app conhece a camada de dados: liga o DataContainer ao Hilt e agenda o WorkManager.
+    // Só o :app conhece a camada de dados: liga o DataContainer ao Koin e agenda o WorkManager.
     implementation(project(":core:data"))
     implementation(project(":core:ui"))
     // O app só monta a navegação: cada tela vive no seu módulo de feature.
@@ -64,12 +63,13 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
 
-    implementation(libs.hilt.work)
-    ksp(libs.hilt.androidx.compiler)
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.workmanager)
 
     implementation(libs.work.runtime.ktx)
 
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.koin.test)
 }

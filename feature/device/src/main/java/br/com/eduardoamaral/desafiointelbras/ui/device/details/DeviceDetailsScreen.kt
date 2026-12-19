@@ -42,7 +42,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
@@ -55,12 +54,13 @@ import br.com.eduardoamaral.desafiointelbras.ui.components.kindRes
 import br.com.eduardoamaral.desafiointelbras.ui.components.labelRes
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
 import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
 import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 @Composable
 fun DeviceDetailsRoute(
     onBack: () -> Unit,
-    viewModel: DeviceDetailsViewModel = hiltViewModel(),
+    viewModel: DeviceDetailsViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     DeviceDetailsScreen(state = state, onBack = onBack)

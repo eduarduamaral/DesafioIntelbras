@@ -1,5 +1,5 @@
 // Build separado com os convention plugins do projeto: cada módulo declara só o papel
-// dele ("sou um app Android", "uso Hilt") e a configuração fica num lugar só.
+// dele ("sou um app Android", "uso Compose") e a configuração fica num lugar só.
 dependencyResolutionManagement {
     repositories {
         google()

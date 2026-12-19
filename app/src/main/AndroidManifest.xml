@@ -28,8 +28,8 @@
             </intent-filter>
         </activity>
 
-        <!-- O WorkManager é inicializado pelo DesafioApp (Configuration.Provider), com a
-             fábrica de workers do Hilt. Por isso a inicialização automática é removida. -->
+        <!-- O WorkManager é inicializado pelo DesafioApp (workManagerFactory do Koin), com a
+             fábrica de workers do Koin. Por isso a inicialização automática é removida. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

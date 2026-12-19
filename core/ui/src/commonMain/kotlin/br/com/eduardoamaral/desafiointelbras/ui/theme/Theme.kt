@@ -85,7 +85,7 @@ fun DesafioIntelbrasTheme(
 ) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = Typography,
+        typography = appTypography(),
         shapes = AppShapes,
         content = content,
     )

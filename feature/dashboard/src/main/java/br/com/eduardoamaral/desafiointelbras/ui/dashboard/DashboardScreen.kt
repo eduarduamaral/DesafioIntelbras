@@ -41,6 +41,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.cancel
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.retry
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
@@ -58,8 +61,8 @@ import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.DeviceSearc
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.SyncStatusBanner
 import br.com.eduardoamaral.desafiointelbras.ui.dashboard.components.itemPosition
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 /** Versão "com estado": liga o ViewModel à tela. */
 @Composable
@@ -157,7 +160,7 @@ fun DashboardScreen(
                         icon = Icons.Outlined.CloudOff,
                         title = stringResource(R.string.error_title),
                         message = stringResource(content.error.messageRes()),
-                        actionLabel = stringResource(CoreUiR.string.retry),
+                        actionLabel = stringResource(Res.string.retry),
                         onAction = onRefresh,
                     )
                 }
@@ -193,7 +196,7 @@ fun DashboardScreen(
             title = stringResource(R.string.remove_dialog_title),
             message = stringResource(R.string.remove_dialog_message),
             confirmLabel = stringResource(R.string.remove_confirm),
-            dismissLabel = stringResource(CoreUiR.string.cancel),
+            dismissLabel = stringResource(Res.string.cancel),
             onConfirm = {
                 deleteDeviceId = null
                 onDeleteDevice(deleteDevice.id)

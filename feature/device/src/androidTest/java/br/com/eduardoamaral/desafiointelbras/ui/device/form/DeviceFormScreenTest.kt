@@ -7,12 +7,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.form_type_alarm
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceValidator
 import br.com.eduardoamaral.desafiointelbras.domain.model.ValidationError
 import br.com.eduardoamaral.desafiointelbras.feature.device.R
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,6 +31,9 @@ class DeviceFormScreenTest {
     val composeRule = createComposeRule()
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    // Os textos de UI do :core:ui estão no Compose Resources; getString é suspend.
+    private fun string(resource: StringResource): String = runBlocking { getString(resource) }
 
     private val types = mutableListOf<DeviceType>()
     private var saves = 0
@@ -53,7 +61,7 @@ class DeviceFormScreenTest {
         composeRule.onNodeWithText(context.getString(R.string.form_serial_label)).assertExists()
         composeRule.onNodeWithText(context.getString(R.string.form_username_label)).assertExists()
 
-        composeRule.onNodeWithText(context.getString(CoreUiR.string.form_type_alarm)).performClick()
+        composeRule.onNodeWithText(string(Res.string.form_type_alarm)).performClick()
         assertEquals(listOf(DeviceType.ALARM), types)
     }
 

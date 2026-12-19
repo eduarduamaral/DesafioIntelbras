@@ -30,7 +30,7 @@ import br.com.eduardoamaral.desafiointelbras.feature.device.R
 import br.com.eduardoamaral.desafiointelbras.ui.common.messageRes
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.PasswordTextField
-import br.com.eduardoamaral.desafiointelbras.ui.components.labelRes
+import br.com.eduardoamaral.desafiointelbras.ui.components.labelText
 
 /**
  * Seletor "Alarme | Vídeo" do wireframe: trilho cinza com a opção escolhida em branco
@@ -77,7 +77,7 @@ internal fun DeviceTypeSelector(state: DeviceFormUiState, onTypeChange: (DeviceT
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = stringResource(type.labelRes()),
+                    text = type.labelText(),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (selected) colors.primary else colors.onSurface,

@@ -36,7 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
-import br.com.eduardoamaral.desafiointelbras.ui.components.kindRes
+import br.com.eduardoamaral.desafiointelbras.ui.components.kindText
 
 /** Menu de ações do wireframe: título com o tipo e a remoção separada por divisória, em vermelho. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -61,7 +61,7 @@ fun DeviceActionsBottomSheet(
                 .padding(top = 16.dp, bottom = 8.dp),
         ) {
             Text(
-                text = stringResource(device.type.kindRes()),
+                text = device.type.kindText(),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier

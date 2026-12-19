@@ -33,6 +33,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.close
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceField
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceType
 import br.com.eduardoamaral.desafiointelbras.feature.device.R
@@ -40,8 +42,8 @@ import br.com.eduardoamaral.desafiointelbras.ui.components.AppSnackbarHost
 import br.com.eduardoamaral.desafiointelbras.ui.components.AppTextField
 import br.com.eduardoamaral.desafiointelbras.ui.components.LoadingView
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 @Composable
 fun DeviceFormRoute(
@@ -99,7 +101,7 @@ fun DeviceFormScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = actions.onBack) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(CoreUiR.string.close))
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(Res.string.close))
                     }
                 },
                 // "Salvar" como ação de texto no topo, como no wireframe.

@@ -126,7 +126,7 @@ Regras que a estrutura garante (um import que as viole não compila, porque o m�
 - **`:core:data` não usa Koin nem WorkManager.** Ele monta tudo num `DataContainer` (banco, API, fila e repositório) a partir das peças de cada plataforma. No Android, o `:app` cria o container com `createAndroidDataContainer` e o expõe ao Koin (`di/AppModules`). O worker e o `WorkManagerSyncScheduler` ficam no `:app`, atrás da interface `SyncScheduler`. Assim o mesmo grafo serve ao iOS.
 - **A navegação entre features passa pelo `:app`.** Cada feature expõe suas rotas e o trecho do grafo (`dashboardScreen`, `deviceFormScreen`, `navigateToDeviceForm`...). A lista só avisa "editar o item X", e o `AppNavHost` traduz isso numa rota da feature de dispositivo.
 - **`:core:domain` não tem Android.** É um módulo Kotlin Multiplatform (alvos jvm, iosArm64 e iosSimulatorArm64): o mesmo código e os mesmos testes valem para Android e iOS.
-- **Cada módulo tem seus próprios textos.** Os comuns (cancelar, tentar de novo, erros de rede e de validação) ficam no `:core:ui` e são importados como `CoreUiR`.
+- **Cada módulo tem seus próprios textos.** Os dos componentes comuns (voltar, fechar, cancelar, tentar de novo, tipos de dispositivo) estão no `:core:ui` em **Compose Resources** (`Res.string.*`), que funcionam no Android e no iOS. Os de erro e de validação ainda são `strings.xml` do Android (`CoreUiR`), porque a `UserMessage` guarda o id do Android; eles migram junto com as features.
 
 A configuração repetida dos módulos fica em **convention plugins** (`build-logic/`, um *included build*). Assim, o `build.gradle.kts` de uma feature tem só o plugin e o namespace:
 
@@ -268,6 +268,7 @@ O `AppDatabaseMigrationTest` cria o banco como era em cada versão, com dados e 
 | Lib | Por quê |
 |---|---|
 | Jetpack Compose + Material 3 | UI declarativa (requisito) |
+| Compose Multiplatform (recursos) | Tema e componentes do `:core:ui` em `commonMain`, com textos, fonte e ícones em Compose Resources: o mesmo visual no Android e no iOS |
 | Navigation Compose (rotas type-safe) | Navegação com argumentos tipados |
 | Koin | Injeção de dependência multiplataforma: o mesmo `koinViewModel()` no Android e no iOS. Sem geração de código; o grafo é conferido por um teste (`AppModulesTest`, com `verify()`), já que o Koin, ao contrário do Hilt, não confere na compilação |
 | Room | Persistência com `Flow` reativo, transações e verificação de SQL em tempo de compilação |

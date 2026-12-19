@@ -43,6 +43,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.navigate_back
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.feature.device.R
@@ -50,12 +52,12 @@ import br.com.eduardoamaral.desafiointelbras.ui.components.DeviceTypeIcon
 import br.com.eduardoamaral.desafiointelbras.ui.components.LoadingView
 import br.com.eduardoamaral.desafiointelbras.ui.components.MessageView
 import br.com.eduardoamaral.desafiointelbras.ui.components.formatMac
-import br.com.eduardoamaral.desafiointelbras.ui.components.kindRes
-import br.com.eduardoamaral.desafiointelbras.ui.components.labelRes
+import br.com.eduardoamaral.desafiointelbras.ui.components.kindText
+import br.com.eduardoamaral.desafiointelbras.ui.components.labelText
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import br.com.eduardoamaral.desafiointelbras.core.ui.R as CoreUiR
 
 @Composable
 fun DeviceDetailsRoute(
@@ -78,7 +80,7 @@ fun DeviceDetailsScreen(state: DeviceDetailsUiState, onBack: () -> Unit) {
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(CoreUiR.string.navigate_back),
+                            contentDescription = stringResource(Res.string.navigate_back),
                         )
                     }
                 },
@@ -119,12 +121,12 @@ private fun DeviceDetailsContent(device: Device, modifier: Modifier = Modifier) 
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(device.name, style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(device.type.kindRes()), style = MaterialTheme.typography.bodySmall)
+                    Text(device.type.kindText(), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
         InfoCard {
-            InfoRow(stringResource(R.string.details_type), stringResource(device.type.labelRes()))
+            InfoRow(stringResource(R.string.details_type), device.type.labelText())
             when (val details = device.details) {
                 is DeviceDetails.Video -> {
                     InfoRow(stringResource(R.string.form_serial_label), details.serial, copyable = true)

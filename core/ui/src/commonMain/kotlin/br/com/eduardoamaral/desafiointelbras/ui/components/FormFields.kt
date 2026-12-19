@@ -2,9 +2,6 @@ package br.com.eduardoamaral.desafiointelbras.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -15,13 +12,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import br.com.eduardoamaral.desafiointelbras.core.ui.R
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.ic_visibility
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.ic_visibility_off
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.password_hide
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.password_show
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Campo de texto padrão do app: label com "*" para obrigatórios e mensagem de erro
@@ -94,9 +96,11 @@ fun PasswordTextField(
         trailingIcon = {
             IconButton(onClick = { visible = !visible }) {
                 Icon(
-                    imageVector = if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    painter = painterResource(
+                        if (visible) Res.drawable.ic_visibility_off else Res.drawable.ic_visibility,
+                    ),
                     contentDescription = stringResource(
-                        if (visible) R.string.password_hide else R.string.password_show,
+                        if (visible) Res.string.password_hide else Res.string.password_show,
                     ),
                 )
             }

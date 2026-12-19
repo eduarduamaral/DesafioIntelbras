@@ -8,6 +8,8 @@ coreKtx = "1.17.0"
 lifecycle = "2.9.4"
 activityCompose = "1.11.0"
 composeBom = "2026.02.01"
+# Compose Multiplatform: linha 1.10 casa com o Kotlin 2.2.x e tem suporte ao AGP 9.
+composeMultiplatform = "1.10.3"
 navigationCompose = "2.9.5"
 work = "2.10.3"
 room = "2.8.3"
@@ -101,6 +103,8 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 # Biblioteca KMP com alvo Android (o android { } dentro de kotlin { })
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# Compose Multiplatform: recursos (strings, fontes, drawables) e dependências comuns a Android e iOS.
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 # Só para módulos Kotlin puro: na mesma versão do Kotlin embutido no AGP 9
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

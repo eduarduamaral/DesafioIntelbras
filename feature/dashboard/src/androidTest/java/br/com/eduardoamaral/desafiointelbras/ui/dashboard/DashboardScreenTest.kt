@@ -16,12 +16,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.Res
+import br.com.eduardoamaral.desafiointelbras.core.ui.resources.retry
 import br.com.eduardoamaral.desafiointelbras.domain.model.AppError
 import br.com.eduardoamaral.desafiointelbras.domain.model.Device
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceDetails
 import br.com.eduardoamaral.desafiointelbras.domain.model.DeviceFilter
 import br.com.eduardoamaral.desafiointelbras.feature.dashboard.R
 import br.com.eduardoamaral.desafiointelbras.ui.theme.DesafioIntelbrasTheme
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -40,6 +45,9 @@ class DashboardScreenTest {
     val composeRule = createComposeRule()
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
+
+    // Os textos de UI do :core:ui estão no Compose Resources; getString é suspend.
+    private fun string(resource: StringResource): String = runBlocking { getString(resource) }
 
     private val camera = Device("v1", "Câmera garagem", DeviceDetails.Video("ABC123", "admin", "1234"))
     private val alarm = Device("a1", "Central escritório", DeviceDetails.Alarm("1A2B3C4D5E6F", "1234"))
@@ -131,7 +139,7 @@ class DashboardScreenTest {
 
         composeRule.onNodeWithText(context.getString(R.string.error_title)).assertExists()
         composeRule.onNodeWithText(context.getString(CoreUiR.string.error_unauthorized)).assertExists()
-        composeRule.onNodeWithText(context.getString(CoreUiR.string.retry)).performClick()
+        composeRule.onNodeWithText(string(Res.string.retry)).performClick()
 
         assertEquals(1, refreshes)
     }

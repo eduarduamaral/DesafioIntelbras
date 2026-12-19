@@ -1,0 +1,15 @@
+<resources>
+    <!-- Textos dos componentes comuns a todas as telas (Compose Resources, Android e iOS). -->
+    <string name="navigate_back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="device_type_video">Dispositivo de vídeo</string>
+    <string name="device_type_alarm">Dispositivo de alarme</string>
+    <string name="device_kind_camera">Câmera</string>
+    <string name="device_kind_alarm">Alarme</string>
+    <string name="form_type_video">Vídeo</string>
+    <string name="form_type_alarm">Alarme</string>
+    <string name="password_show">Mostrar senha</string>
+    <string name="password_hide">Ocultar senha</string>
+</resources>

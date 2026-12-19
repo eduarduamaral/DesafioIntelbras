@@ -38,9 +38,9 @@ gradlePlugin {
             id = libs.plugins.desafio.android.compose.get().pluginId
             implementationClass = "AndroidComposeConventionPlugin"
         }
-        register("androidFeature") {
-            id = libs.plugins.desafio.android.feature.get().pluginId
-            implementationClass = "AndroidFeatureConventionPlugin"
+        register("kmpFeature") {
+            id = libs.plugins.desafio.kmp.feature.get().pluginId
+            implementationClass = "KmpFeatureConventionPlugin"
         }
         register("kmpLibrary") {
             id = libs.plugins.desafio.kmp.library.get().pluginId

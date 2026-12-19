@@ -31,16 +31,16 @@ Testes:
 
 ```bash
 # ViewModels, repositório, fila offline, worker, validação e regras de estado
-./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :tools:mock-api:test
+./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :feature:dashboard:testAndroidHostTest :feature:device:testAndroidHostTest :tools:mock-api:test
 
 # Room com SQLite real (DAO, fila, migrações) e telas com Compose UI Test (precisa de emulador/dispositivo)
-./gradlew connectedDebugAndroidTest :core:data:connectedAndroidDeviceTest
+./gradlew :core:data:connectedAndroidDeviceTest :feature:dashboard:connectedAndroidDeviceTest :feature:device:connectedAndroidDeviceTest
 
 # Tudo de uma vez, como antes de cada commit
-./gradlew detekt lintDebug testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :tools:mock-api:test connectedDebugAndroidTest :core:data:connectedAndroidDeviceTest
+./gradlew detekt lintDebug testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :feature:dashboard:testAndroidHostTest :feature:device:testAndroidHostTest :tools:mock-api:test :core:data:connectedAndroidDeviceTest :feature:dashboard:connectedAndroidDeviceTest :feature:device:connectedAndroidDeviceTest
 ```
 
-`:core:domain`, `:core:data` e `:core:ui` são Kotlin Multiplatform e têm nomes de tarefa próprios (no `:core:ui`, `testAndroidHostTest`; o Android Lint não roda em módulo KMP, então `lintDebug` cobre `:app` e as features). No domínio, `jvmTest` roda os testes no alvo usado pelo Android, e no Mac `:core:domain:allTests` roda também no simulador do iOS. Nos dados, os testes de `commonTest` (repositório, fila, Ktor, mappers) rodam na JVM com `testAndroidHostTest` e no simulador do iOS com `:core:data:allTests` (só no Mac); os de banco (DAO e migrações) rodam no aparelho Android com `connectedAndroidDeviceTest`. `:tools:mock-api` é Kotlin/JVM, então a tarefa dele é `test`. O `:core:testing` (fakes compartilhados) é KMP e não tem testes próprios. Os relatórios ficam em `<módulo>/build/reports/`.
+`:core:domain`, `:core:data`, `:core:ui` e as features são Kotlin Multiplatform e têm nomes de tarefa próprios (`testAndroidHostTest` para os testes na JVM e `connectedAndroidDeviceTest` para os de aparelho, como as telas das features; o Android Lint não roda em módulo KMP, então `lintDebug` cobre só o `:app`). No domínio, `jvmTest` roda os testes no alvo usado pelo Android, e no Mac `:core:domain:allTests` roda também no simulador do iOS. Nos dados, os testes de `commonTest` (repositório, fila, Ktor, mappers) rodam na JVM com `testAndroidHostTest` e no simulador do iOS com `:core:data:allTests` (só no Mac); os de banco (DAO e migrações) rodam no aparelho Android com `connectedAndroidDeviceTest`. `:tools:mock-api` é Kotlin/JVM, então a tarefa dele é `test`. O `:core:testing` (fakes compartilhados) é KMP e não tem testes próprios. Os relatórios ficam em `<módulo>/build/reports/`.
 
 ### API falsa local
 
@@ -128,14 +128,14 @@ Regras que a estrutura garante (um import que as viole não compila, porque o m�
 - **`:core:domain` não tem Android.** É um módulo Kotlin Multiplatform (alvos jvm, iosArm64 e iosSimulatorArm64): o mesmo código e os mesmos testes valem para Android e iOS.
 - **Cada módulo tem seus próprios textos.** Os dos componentes comuns (voltar, fechar, cancelar, tentar de novo, tipos de dispositivo) estão no `:core:ui` em **Compose Resources** (`Res.string.*`), que funcionam no Android e no iOS. Os de erro e de validação ainda são `strings.xml` do Android (`CoreUiR`), porque a `UserMessage` guarda o id do Android; eles migram junto com as features.
 
-A configuração repetida dos módulos fica em **convention plugins** (`build-logic/`, um *included build*). Assim, o `build.gradle.kts` de uma feature tem só o plugin e o namespace:
+A configuração repetida dos módulos fica em **convention plugins** (`build-logic/`, um *included build*). Assim, o `build.gradle.kts` de uma feature tem só o plugin, o namespace e as dependências dos testes:
 
 | Plugin | O que aplica |
 |---|---|
 | `desafio.android.application` | AGP de app, SDKs, Java 11, regras do Lint e detekt |
 | `desafio.android.library` | O mesmo para bibliotecas Android, mais JUnit e o runner de testes instrumentados |
 | `desafio.android.compose` | Compose ligado, BOM, preview e ferramentas de debug |
-| `desafio.android.feature` | biblioteca + Compose + Koin (`koinViewModel`), `:core:ui`, `:core:domain`, ViewModel, Navigation, serialização das rotas e `:core:testing` nos testes |
+| `desafio.kmp.feature` | Kotlin Multiplatform (alvo Android no script da feature, mais iosArm64 e iosSimulatorArm64) + Compose Multiplatform + Koin (`koinViewModel`), `:core:ui`, `:core:domain`, ViewModel, Navigation e serialização das rotas |
 | `desafio.kmp.library` | Kotlin Multiplatform sem Android (jvm, iosArm64, iosSimulatorArm64), `kotlin.test` em `commonTest` e detekt lendo `src/<sourceSet>` |
 | `desafio.jvm.library` | Kotlin/JVM puro, para `:tools:mock-api` |
 | `desafio.detekt` | detekt com as regras do ktlint e o `config/detekt/detekt.yml` compartilhado |

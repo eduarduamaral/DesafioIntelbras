@@ -30,11 +30,11 @@ jobs:
         env:
           API_TOKEN: ${{ secrets.API_TOKEN }}
 
-      # testDebugUnitTest cobre os módulos Android. :core:domain, :core:data e :core:ui são KMP, com
+      # testDebugUnitTest cobre o :app. :core:domain, :core:data, :core:ui e as features são KMP, com
       # nomes de tarefa próprios (jvmTest e testAndroidHostTest); os alvos iOS só rodam no Mac.
       # :tools:mock-api é Kotlin/JVM ("test").
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :tools:mock-api:test
+        run: ./gradlew testDebugUnitTest :core:domain:jvmTest :core:data:testAndroidHostTest :core:ui:testAndroidHostTest :feature:dashboard:testAndroidHostTest :feature:device:testAndroidHostTest :tools:mock-api:test
         env:
           API_TOKEN: ${{ secrets.API_TOKEN }}
 
